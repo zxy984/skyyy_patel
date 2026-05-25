@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>YC E-Rickshaw Agency</title>
+  <link rel="shortcut icon" href="https://www.google.com/s2/favicons?sz=64&domain=getyatri.com" type="image/x-icon">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #050816;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* .card img{
+  padding:20px;
+  background:#fff;
+  border-radius:20px;
+  transform: scale(1);
+  transition:0.4s;
+}
+.card img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 15px;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease;
+  cursor: grab;
+} */
+    .card {
+      perspective: 1400px;
+    }
+
+    /* PREMIUM SHOWROOM IMAGE */
+    /* .card img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  background: linear-gradient(135deg, #ffffff, #f1f1f1);
+  padding: 18px;
+  border-radius: 22px;
+
+  transition: all 0.6s ease;
+  transform-style: preserve-3d;
+
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.08);
+} */
+    .card img {
+      width: 100%;
+      height: 260px;
+
+      object-fit: contain;
+      /* ⭐ BEST FIT (no crop, full image visible) */
+      object-position: center;
+
+      background: #ffffff;
+      padding: 18px;
+
+      border-radius: 22px;
+
+      display: block;
+      margin: 0 auto;
+
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .card img {
+      background: linear-gradient(145deg, #ffffff, #f2f2f2);
+    }
+
+    /* .card img:hover{
+  transform: scale(1.08) rotate(2deg);
+} */
+    .card:hover img {
+      transform:
+        scale(1.12) rotateY(15deg) rotateX(8deg) translateY(-8px);
+
+      box-shadow:
+        0 25px 60px rgba(0, 234, 255, 0.35),
+        0 0 40px rgba(255, 0, 111, 0.2);
+
+      background: #ffffff;
+    }
+
+    @keyframes floatGlow {
+      0% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+
+      100% {
+        transform: translateY(0px);
+      }
+    }
+
+    .card {
+      animation: floatGlow 6s ease-in-out infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(#00eaff, #ff006f);
+      border-radius: 20px;
+    }
+
+    /* NAVBAR */
+
+    nav {
+      width: 100%;
+      padding: 5px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(1px);
+      background: rgba(28, 27, 27, 0.193);
+    }
+
+    .logo {
+      font-size: 40px;
+      font-weight: 800;
+      color: #00eaff;
+      text-shadow: 0 0 20px #00eaff;
+    }
+
+    .logo img { 
+      margin-top: 10px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 35px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: .4s;
+    }
+
+    nav ul li a:hover {
+      color: #00eaff;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(0, 0, 0, .75),
+          rgb(0, 0, 0)),
+        url("https://static.vecteezy.com/system/resources/thumbnails/049/855/871/small_2x/stunning-high-resolution-nature-and-landscape-backgrounds-breathtaking-scenery-in-hd-photo.jpg");
+
+      background-size: cover;
+      background-position: center;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      text-align: center;
+      padding: 130px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: #00eaff;
+      border-radius: 50%;
+      filter: blur(180px);
+      opacity: .18;
+      top: -120px;
+      left: -120px;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      background: #ff006f;
+      border-radius: 50%;
+      filter: blur(180px);
+      opacity: .18;
+      bottom: -120px;
+      right: -120px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 950px;
+    }
+
+    .hero-content h1 {
+      font-size: 95px;
+      line-height: 100px;
+      font-weight: 800;
+      margin-bottom: 25px;
+
+      background: linear-gradient(to right,
+          #00eaff,
+          #ff006f);
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 22px;
+      color: #ddd;
+      line-height: 38px;
+      margin-bottom: 40px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 18px 45px;
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      font-weight: 700;
+      background: linear-gradient(45deg,
+          #00eaff,
+          #0066ff);
+
+      box-shadow: 0 0 25px #00eaff;
+      transition: .5s;
+    }
+
+    .hero-btn:hover {
+      transform: translateY(-8px) scale(1.05);
+    }
+
+    /* SECTION */
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 60px;
+      margin-bottom: 70px;
+      font-weight: 800;
+
+      background: linear-gradient(to right,
+          #00fbfffc,
+          #ff006f);
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* MODEL CARDS */
+
+    .cards {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(320px, 1fr));
+
+      gap: 35px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, .05);
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .08);
+      backdrop-filter: blur(15px);
+      transition: .5s;
+    }
+
+    .card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 0 35px rgba(0, 234, 255, .35);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: contain;
+      background: white;
+      padding: 10px;
+      border-radius: 22px;
+    }
+
+    .card-content {
+      padding: 30px;
+    }
+
+    .card-content h2 {
+      color: #00eaff;
+      margin-bottom: 18px;
+      font-size: 28px;
+    }
+
+    .card-content p {
+      margin: 10px 0;
+      color: #ddd;
+    }
+
+    .price {
+      margin-top: 20px !important;
+      font-size: 35px !important;
+      font-weight: 800;
+      color: #ff006f !important;
+    }
+
+    /* CONTACT */
+
+    .contact {
+      background:
+        linear-gradient(rgba(0, 0, 0, .88),
+          rgba(0, 0, 0, .94)),
+        url("1000132479.jpg");
+
+      background-size: cover;
+      background-position: center;
+    }
+
+    .contact-content {
+      text-align: center;
+    }
+
+    .contact-content h2 {
+      font-size: 65px;
+      margin-bottom: 20px;
+
+      background: linear-gradient(to right,
+          #00eaff00,
+          #ff006f);
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .contact-content p {
+      font-size: 22px;
+      color: #ddd;
+      margin-bottom: 60px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(320px, 1fr));
+
+      gap: 35px;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, .06);
+      padding: 45px 30px;
+      border-radius: 35px;
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, .08);
+      transition: .5s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 0 35px rgba(0, 234, 255, .35);
+    }
+
+    .contact-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .contact-card h3 {
+      font-size: 30px;
+      margin-bottom: 15px;
+    }
+
+    .contact-card span {
+      display: block;
+      color: #ccc;
+      margin-bottom: 25px;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      padding: 16px 35px;
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: .5s;
+    }
+
+    .call-btn {
+      background: linear-gradient(45deg,
+          #00eaff,
+          #0066ff);
+
+      box-shadow: 0 0 20px #00eaff;
+    }
+
+    .whatsapp-btn {
+      background: linear-gradient(45deg,
+          #00ff7b,
+          #008f4c);
+
+      box-shadow: 0 0 20px #00ff7b;
+    }
+
+    .mail-btn {
+      background: linear-gradient(45deg,
+          #ff006f,
+          #ff6a00);
+
+      box-shadow: 0 0 20px #ff006f;
+    }
+
+    .contact-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* FORM */
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      outline: none;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, .1);
+      color: white;
+      font-size: 16px;
+    }
+
+    form textarea {
+      height: 120px;
+      resize: none;
+    }
+
+    form input::placeholder,
+    form textarea::placeholder {
+      color: #ccc;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: black;
+      padding: 28px;
+      text-align: center;
+      color: #aaa;
+      font-size: 18px;
+    }
+
+    footer span {
+      color: #00eaff;
+      font-weight: 800;
+    }
+
+    /* ================= RESPONSIVE DESIGN (ALL DEVICES) ================= */
+
+/* Tablet + Small Laptop */
+@media (max-width: 1024px) {
+
+  .hero-content h1 {
+    font-size: 60px;
+    line-height: 70px;
+  }
+
+  .hero-content p {
+    font-size: 18px;
+    line-height: 30px;
+  }
+
+  .title {
+    font-size: 45px;
+  }
+
+  nav {
+    padding: 10px 5%;
+  }
+
+  nav ul {
+    gap: 20px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+
+  .hero-content h1 {
+    font-size: 45px;
+    line-height: 55px;
+  }
+
+  .hero-content p {
+    font-size: 16px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+
+  .contact-content h2 {
+    font-size: 40px;
+  }
+
+  nav ul {
+    gap: 15px;
+    font-size: 14px;
+  }
+
+  .logo img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+
+  nav {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .hero-content h1 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+    line-height: 24px;
+  }
+
+  .hero-btn {
+    padding: 12px 25px;
+    font-size: 14px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card img {
+    height: 200px;
+  }
+
+  .contact-content h2 {
+    font-size: 28px;
+  }
+
+  .contact-content p {
+    font-size: 14px;
+  }
+
+  .contact-card {
+    padding: 25px 20px;
+  }
+  
+}
+
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <div class="logo"><img src="download.png" alt=""></div>
+
+    <ul>
+      <li><a href="#models">Models</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <div class="hero">
+
+    <div class="hero-content">
+
+      <h1>
+        Ananya traders <br>
+        
+      </h1>
+
+      <p>
+        Premium Electric Rickshaw Agency with Powerful
+        Performance, Comfort & High Technology.
+      </p>
+
+      <a href="#models" class="hero-btn">
+
+        Explore Models
+
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- MODELS -->
+
+  <section id="models">
+
+    <h1 class="title">
+      OUR PREMIUM MODELS
+    </h1>
+
+    <div class="cards">
+
+      <div class="card">
+        <img
+          src="https://images.91trucks.com/auto-rickshaws/models/121/3068/yc-electric-yatri-plus-1635194859.png?v=1237">
+        <div class="card-content">
+          <h2>YATRI PLUS</h2>
+          <p>🔋 Safeli: 51V</p>
+          <p>⚙️ Battery : 106AMP</p>
+          <!-- <p>📡 Technology : NON IOT</p> -->
+          <p>🛣️ Range : 100 KM</p>
+          <p>🏷️ Brand : Yatri</p>
+          <p class="price">₹2,00,000</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.91trucks.com/auto-rickshaws/models/121/3060/yc-electric-yatri-super-1384073071.png">
+        <div class="card-content">
+          <h2>YATRI PLUS+PLUS</h2>
+          <p>🔋 Safeli : 64V</p>
+          <p>⚙️ Battery : 106AMP</p>
+          <!-- <p>📡 Technology : NON IOT</p> -->
+          <p>🛣️ Range : 100 KM</p>
+          <p>🏷️ Brand : Yatri</p>
+          <p class="price">₹2,25,000</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://images.jdmagicbox.com/quickquotes/images_main/yatri-battery-operated-auto-rickshaw-red-4-seater-2223128934-akyqqroc.jpg">
+        <div class="card-content">
+          <h2>YATRI AUTO</h2>
+          <p>🔋 Safeli : 64V</p>
+          <p>⚙️ Battery : 106AMP</p>
+          <!-- <p>📡 Technology : NON IOT</p> -->
+          <p>🛣️ Range : 100 KM</p>
+          <p>🏷️ Brand : Yatri</p>
+          <p class="price">₹2,30,000</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.jdmagicbox.com/quickquotes/images_main/-2ghm86ik.png">
+        <div class="card-content">
+          <h2>YATRI LODER /1500W</h2>
+          <p>🔋 Safeli : 64V</p>
+          <p>⚙️ Battery : 106AMP</p>
+          <!-- <p>📡 Technology : NON IOT</p> -->
+          <p>🛣️ Range : 100 KM</p>
+          <p>🏷️ Brand : Yatri</p>
+          <p class="price">₹2,25,000</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img
+          src="https://5.imimg.com/data5/SELLER/Default/2023/11/364612002/HX/CR/RK/87099577/yatri-yc-electric-e-loader-loader-500x500.jpg">
+        <div class="card-content">
+          <h2>YATRI LODER /1800W</h2>
+          <p>🔋 Safeli : 64V</p>
+          <p>⚙️ Battery : 106AMP</p>
+          <!-- <p>📡 Technology : NON IOT</p> -->
+          <p>🛣️ Range : 100 KM</p>
+          <p>🏷️ Brand : Yatri</p>
+          <p class="price">₹2,30,000</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://5.imimg.com/data5/SELLER/Default/2025/9/544590382/CG/EP/RJ/130057861/y-king.jpeg">
+        <div class="card-content">
+          <h2>Y-KING LODER /1500W</h2>
+          <p>🔋 Safeli : 64V</p>
+          <p>⚙️ Battery : 106AMP</p>
+          <!-- <p>📡 Technology : NON IOT</p> -->
+          <p>🛣️ Range : 100 KM</p>
+          <p>🏷️ Brand : Yatri</p>
+          <p class="price">₹2,30,000</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section class="contact" id="contact">
+
+    <div class="contact-content">
+
+      <h2>
+        GET IN TOUCH
+      </h2>
+
+      <p>
+        Contact Us For Booking,
+        Service & Dealership Information.
+      </p>
+
+      <div class="contact-grid">
+
+     
+
+        <!-- WHATSAPP -->
+
+        <div class="contact-card">
+
+          <div class="contact-icon">
+            💬
+          </div>
+
+          <h3>
+            WhatsApp Chat
+          </h3>
+          <span>
+            Instantly connect with me.
+          </span>
+
+          <a href="https://wa.me/919296999426?text=Hello%20I%20want%20details%20about%20YC%20E-Rickshaw" target="_blank"
+            class="contact-btn whatsapp-btn">
+
+            💬 Chat Now
+
+          </a>
+
+        </div>
+
+        <!-- EMAIL -->
+
+        <div class="contact-card">
+
+          <div class="contact-icon">
+            📧
+          </div>
+
+          <h3>
+            Send Direct Mail
+          </h3>
+
+          <span>
+            
+          </span>
+
+          <form action="https://api.web3forms.com/submit" method="POST">
+
+            <!-- ACCESS KEY -->
+
+            <input type="hidden" name="access_key" value="5ed1fa51-19ae-4387-a00c-4d33a1c2bd7c">
+
+            <input type="hidden" name="subject" value="New YC E-Rickshaw Inquiry">
+
+            <input type="hidden" name="from_name" value="YC E-Rickshaw Website">
+
+            <input type="text" name="name" placeholder="Your Name" required>
+
+            <input type="email" name="email" placeholder="Your Email" required>
+
+            <textarea name="message" placeholder="Enter your message" required></textarea>
+
+            <button type="submit" class="contact-btn mail-btn">
+
+              📧 Send Message
+
+            </button>
+
+          </form>
+
+
+        </div></textarea>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    Made By
+    <span>
+      crazy6802boy
+    </span>
+
+  </footer>
+  <script>
+    document.querySelectorAll(".card img").forEach((img) => {
+
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+
+      let rotX = 0;
+      let rotY = 0;
+
+      img.style.transformStyle = "preserve-3d";
+
+      // mouse down
+      img.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        img.style.cursor = "grabbing";
+      });
+
+      // mouse up
+      document.addEventListener("mouseup", () => {
+        isDragging = false;
+        img.style.cursor = "grab";
+      });
+
+      // mouse move
+      document.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+
+        let diffX = e.clientX - startX;
+        let diffY = e.clientY - startY;
+
+        rotY += diffX * 0.5;
+        rotX -= diffY * 0.5;
+
+        img.style.transform =
+          `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.05)`;
+
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+
+      // TOUCH SUPPORT (mobile)
+      img.addEventListener("touchstart", (e) => {
+        isDragging = true;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      });
+
+      img.addEventListener("touchend", () => {
+        isDragging = false;
+      });
+
+      img.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+
+        let diffX = e.touches[0].clientX - startX;
+        let diffY = e.touches[0].clientY - startY;
+
+        rotY += diffX * 0.5;
+        rotX -= diffY * 0.5;
+
+        img.style.transform =
+          `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.05)`;
+
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      });
+
+    });
+  </script>
+</body>
+
+</html>
